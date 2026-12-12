@@ -7,3 +7,23 @@
   tasks:
     - name: Check if connection still works
       ansible.builtin.ping:
+
+    - name: Check that no home directory was created for root
+      ansible.builtin.stat:
+        path: /home/root
+      register: git_verify_home
+
+    - name: Assert that /home/root does not exist
+      ansible.builtin.assert:
+        that:
+          - not git_verify_home.stat.exists
+
+    - name: Check that the git configuration is in the home of root
+      ansible.builtin.stat:
+        path: /root/.gitconfig
+      register: git_verify_gitconfig
+
+    - name: Assert that /root/.gitconfig exists
+      ansible.builtin.assert:
+        that:
+          - git_verify_gitconfig.stat.exists

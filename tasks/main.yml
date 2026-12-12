@@ -20,27 +20,32 @@
   when:
     - git_username is defined
 
-- name: Create directory for git configuration
-  ansible.builtin.file:
-    path: /home/{{ git_username }}
-    state: directory
-    owner: "{{ git_username | default(omit) }}"
-    group: "{{ git_groupname | default(omit) }}"
-    mode: "0755"
+- name: Set the home directory of the user
+  ansible.builtin.set_fact:
+    git_home: "{{ getent_passwd[git_username][4] }}"
   when:
     - getent_passwd is defined
     - getent_passwd[git_username] != none
 
+- name: Create directory for git configuration
+  ansible.builtin.file:  # noqa: risky-file-permissions
+    path: "{{ git_home }}"
+    state: directory
+    owner: "{{ git_username | default(omit) }}"
+    group: "{{ git_groupname | default(omit) }}"
+  when:
+    - git_home is defined
+
 - name: Place git configuration
   ansible.builtin.template:
     src: gitconfig.j2
-    dest: /home/{{ git_username }}/.gitconfig
+    dest: "{{ git_home }}/.gitconfig"
     mode: "0644"
   when:
     - git_user_email is defined
     - git_user_name is defined
     - git_username is defined
-    - getent_passwd[git_username] != none
+    - git_home is defined
 
 - name: Create repository_destination
   ansible.builtin.file:
