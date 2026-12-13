@@ -20,6 +20,8 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
   vars:
     git_username: root
     git_groupname: root
+    git_user_email: root@example.com
+    git_user_name: Root
     git_repository_destination: /root
     git_repositories:
       - repo: "https://github.com/robertdebock/ansible-role-bootstrap"
@@ -118,6 +120,7 @@ This role has been tested on these [container images](https://hub.docker.com/u/r
 |[Debian](https://hub.docker.com/r/robertdebock/debian)|all|
 |[Fedora](https://hub.docker.com/r/robertdebock/fedora)|all|
 |[Ubuntu](https://hub.docker.com/r/robertdebock/ubuntu)|all|
+|[opensuse](https://hub.docker.com/r/robertdebock/opensuse)|all|
 
 The minimum version of Ansible (ansible-core) required is 2.20, tests are done with the latest release of ansible-core.
 
